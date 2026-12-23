@@ -69,7 +69,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\PLATINUM.ps1
 Launching `PLATINUM.ps1` opens a single keyboard- and mouse-friendly TUI:
 
 - **`[1]` Platinum+ Optimizer `v10.0`** — Pick **Quick Optimization** (recommended automatic setup) or **Advanced Mode** (13 interactive steps before anything changes).
-- **`[2]` Platinum+ Toolbox `v2.0`** — Live hardware overview plus 50 repair, toggle, cleaner, and installer tools across 7 categories.
+- **`[2]` Platinum+ Toolbox `v2.0`** — Live hardware overview plus 51 repair, toggle, cleaner, and installer tools across 7 categories.
 - **`[C]` Changelog** — Built-in release notes for Optimizer and Toolbox.
 - **`[A]` About & Credits** — Official links and author contacts.
 
@@ -122,9 +122,9 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
 7. **NTFS, Minifilters & Dump** — Optimizes NTFS settings, minifilters, SSD TRIM, fail-safe BitLocker `dumpfve`/`BDESVC`, and crash dump configuration.
 8. **NVMe & StorPort** — Calibrates NVMe queues to real PCI `MaxVec` on Desktop DRAM drives, preserves firmware auto-negotiation on Laptops/S0ix/VMD/DRAM-less SSDs, and applies safe 64 MB `HmbAllocationPolicy = 2` on Win11 24H2+ DRAM-less SSDs.
 9. **Input, HID & USB Power** — Configures HID/input handling, keeps `USB IOC on all TDs = 0` by default, and preserves S0ix/DRIPS USB4/Audio power transitions on Laptops.
-10. **TCP/IP & NIC Tuning** — Calibrates TCP/IP and RSS parameters, gating aggressive Ethernet interrupt-moderation overrides strictly to Desktop wired NICs.
+10. **TCP/IP & NIC Tuning** — Calibrates TCP/IP and RSS parameters, preserves NDIS filter drivers (`Ndu`/`NdisCap`/`NetSetupSvc`/`lltdio`/`rspndr`/`MsLldp`) at Manual to prevent Code 56, protects Wi-Fi & Laptop/S0ix Modern Standby/WDF states, and gates aggressive Ethernet offload/interrupt-moderation overrides strictly to Desktop wired NICs.
 11. **HD Audio Latency** — Keeps Desktop audio controllers out of D3Cold while preserving S0ix APU/HDMI audio power domains on Laptops.
-12. **MSI-X & IRQ Affinity** — Uses `pci.sys`-verified MSI-X (respecting explicit INF `MSISupported=0` and vendor `MessageNumberLimit`), keeps Laptop/iGPU/Hybrid displays, SATA, and Audio on native INF defaults, and applies exclusive 1-to-1 core pinning on Desktops (`>= 6` physical cores).
+12. **MSI-X & IRQ Affinity** — Uses `pci.sys`-verified MSI-X (respecting explicit INF `MSISupported=0` and vendor `MessageNumberLimit`), keeps Laptop/iGPU/Hybrid displays, Wi-Fi/Laptop NICs, SATA, and Audio on native INF defaults, and applies exclusive 1-to-1 core pinning on Desktops (`>= 6` physical cores).
 13. **WDDM, DWM & DirectX** — Adaptively configures HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2+ DWM MPO debounce (no 0-FPS black screens), and DirectX settings.
 14. **GPU Driver & DRS Profile** — Applies hardware-adaptive AMD / NVIDIA / Intel tweaks (preserving `AMD External Events Utility`, Intel HDCP/`cplspcon`/`igfxCUIService`, and Laptop eDP/ULPS/Vega iGPU stability) plus the embedded NVIDIA DRS (`.nip`) performance profile when an NVIDIA GPU is active.
 15. **Compute, ISA & NPU** — Applies CUDA / HIP / ISA compute settings and AMD XDNA 2 NPU configuration when detected.
@@ -147,17 +147,17 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
   <img src="https://i.ibb.co/k6vhswnk/5-toolbox-overview.png" alt="Platinum+ Toolbox v2.0 System Overview" width="760">
 </p>
 
-Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 50 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
+Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 51 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
 
 <details>
-<summary><strong>Browse all 50 tools across 7 categories</strong></summary>
+<summary><strong>Browse all 51 tools across 7 categories</strong></summary>
 
 - **Platinum Cleaner (3):** Switch between Standard and FiveM Edition (`PlatinumCleaner & StoreGuard`), Run PlatinumCleaner Now, Inspect Cleaner Status & Tasks.
 - **Anti-Cheat & FiveM (5):** Anti-Cheat & Hypervisor Fix (Vanguard / EAC), Fix Game Launchers (Battle.net / Epic / Steam / Riot), FiveM Services & Audio Fix (restores audio/BT services, backs up and resets `settings.xml`, clears FiveM cache, checks/installs `xaudio2_7.dll` via DirectX), FiveM PC-Check Live Verifier, Fix GTA 5 Crash and Black Screen (removes 23 unstable Memory Management registry values).
 - **Windows Services (8):** Windows Update Controls, Microsoft Store Services, Xbox Services & Game Bar, Telemetry & Diagnostics, Windows Search & Indexing, Push Notifications & Action Center, Windows Time & Clock Sync, Cloud Clipboard Sync.
 - **Network & Devices (7):** Bluetooth Controller & Devices, Wi-Fi & Hotspot Services, Print Spooler & Scanner Services, UPnP & Network Discovery, Remote Desktop Services (RDP), Windows Hello / Biometrics / SmartCard, Location & Device Sensors.
 - **System Tweaks (9):** Power Plan & Idle Clocks, Speculative Execution Mitigations, GPU Scheduling (HAGS) & FlipQueue, Hardware MPO (Multi-Plane Overlay), NVIDIA Driver Profile, Fast Startup & Hibernation, Microsoft Edge Controls, Microsoft OneDrive Controls, Visual Effects & Transparency.
-- **Bug Fixes (7):** Fix Explorer Crash, Fix WebView2, System Restore Point Fix, Fix Windows Store & App Installer, Fix VPN & Proxy, Fix Discord Screen Share *(NVIDIA GPU only)*, **Fix BSOD & Black Screen (`0x139` / `0x133` / Display / Start Menu)**.
+- **Bug Fixes (8):** Fix Explorer Crash, Fix WebView2, System Restore Point Fix, Fix Windows Store & App Installer, Fix VPN & Proxy, **Fix Network, Ethernet & Code 56** *(Code 56 / Ethernet / Complete / Deep `netcfg -d` Reset)*, Fix Discord Screen Share *(NVIDIA GPU only)*, **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)**.
 - **Apps & Libraries (11):** Winget, WebView2 Runtime, DirectX Web Setup, Visual C++ Redistributable (x64), Brave, Google Chrome, Mozilla Firefox, Microsoft Edge, LibreWolf, Ungoogled Chromium, Add Store & Xbox Services to LTSC *(opens `LTSC-Add-MicrosoftStore` on GitHub)*.
 
 </details>
@@ -170,30 +170,30 @@ Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU,
 
 - **Added:** Hardware & OS-adaptive safety engine (`GetPwrCapabilities` Laptop/S0ix probe, UEFI Lock / `LsaCfgFlags=1` / CET `KernelShadowStacks` guard, `pci.sys` MSI-X & NVMe `MaxVec` calibration, fail-safe BitLocker Home probe).
 - **Added:** Self-healing `PATH` & safe CLI wrappers (`Resolve-PtExe` / `Invoke-PtToolSafe`) so stripped/custom Windows ISOs missing `logman.exe` or `fltmc.exe` never fail.
-- **Improved:** Exclusive 1-to-1 Desktop IRQ pinning (zero core stacking), adaptive HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2/25H2 DWM MPO debounce, and safe Laptop/iGPU paths (AMD Vega, Intel, Optimus) while keeping Desktop tweaks and NVIDIA `.nip` profiles intact.
-- **Fixed:** `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens (AMD Vega iGPU / Laptop S0ix / `quietboot`), and Windows 10/11 Start Menu Critical Error (`StartMenuExperienceHost` / `Grant-RegKey` ACL fallback).
+- **Improved:** Exclusive 1-to-1 Desktop IRQ pinning (zero core stacking), adaptive HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2/25H2 DWM MPO debounce, safe Laptop/iGPU & Wi-Fi/S0ix NIC paths (preserving `Ndu`/`NdisCap`/`NetSetupSvc` at Manual + native INF MSI/WDF), while keeping Desktop tweaks and NVIDIA `.nip` profiles intact.
+- **Fixed:** Device Manager **Code 56** on Wi-Fi/NICs (Intel AX201 / `NetSetupSvc` / `Ndu` ACL lock), dead Ethernet after reboot (`WaitAutoNegComplete=0`, `EnableLLI=1`, wildcard offload disables, `dynamicport=1024`), `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens, and Windows 10/11 Start Menu Critical Error.
 
 ### Platinum+ Toolbox v2.0
 
-- **Added:** 1-click **Fix BSOD & Black Screen (`0x139` / `0x133` / Display / Start Menu)** repair module with live detection (now 50 tools across 7 categories).
+- **Added:** Dedicated 1-click **Fix Network, Ethernet & Code 56** module under **Bug Fixes** with live Code 56 / Ndu ACL probing and 4 modes (`Fix Code 56`, `Fix Ethernet`, `Complete Fix`, and `Deep Windows Network Reset (netcfg -d)`), alongside **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)** — now **51 tools across 7 categories**.
 - **Improved:** UEFI Lock / CET / VBS safety guards in Hyper-V & Speculative Mitigations, plus native Win11 24H2/25H2 MPO restoration.
-- **Fixed:** Cleared risky BCD `vsmlaunchtype` / `quietboot` overrides, restored critical display & Start Menu services, and added missing-CLI resilience.
+- **Fixed:** Cleared risky BCD `vsmlaunchtype` / `quietboot` overrides, restored critical display, network & Start Menu services, and added missing-CLI resilience.
 
 ---
 
 ## Security, VirusTotal & Hashes
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639?nocache=1" target="_blank">
-    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261223" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  <a href="https://www.virustotal.com/gui/file/545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa" target="_blank">
+    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261223b" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
   </a>
 </p>
 
-- **File:** `PLATINUM.ps1` (~1.99 MB, plain-text PowerShell)
-- **VirusTotal:** **2 / 61** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639?nocache=1)
-- **MD5:** `14005df826cefb81395f131a76430130`
-- **SHA-1:** `9e7e24b1dcb52f020e1f779f65031b0dc2024c1f`
-- **SHA-256:** `074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639`
+- **File:** `PLATINUM.ps1` (~2.01 MB, plain-text PowerShell)
+- **VirusTotal:** **2 / 62** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa)
+- **MD5:** `f77d9980f71413f89b9132222a717d58`
+- **SHA-1:** `f0e2c1ddce0d53a2b153dd6c10df0ce0379e12f1`
+- **SHA-256:** `545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa`
 
 Verify your downloaded copy in PowerShell:
 
