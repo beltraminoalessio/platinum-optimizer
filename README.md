@@ -69,7 +69,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\PLATINUM.ps1
 Launching `PLATINUM.ps1` opens a single keyboard- and mouse-friendly TUI:
 
 - **`[1]` Platinum+ Optimizer `v10.0`** — Pick **Quick Optimization** (recommended automatic setup) or **Advanced Mode** (13 interactive steps before anything changes).
-- **`[2]` Platinum+ Toolbox `v2.0`** — Live hardware overview plus 49 repair, toggle, cleaner, and installer tools across 7 categories.
+- **`[2]` Platinum+ Toolbox `v2.0`** — Live hardware overview plus 50 repair, toggle, cleaner, and installer tools across 7 categories.
 - **`[C]` Changelog** — Built-in release notes for Optimizer and Toolbox.
 - **`[A]` About & Credits** — Official links and author contacts.
 
@@ -113,20 +113,20 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
 <details>
 <summary><strong>See all 23 optimization stages</strong></summary>
 
-1. **Hardware Detection** — Identifies CPU (Intel / AMD Zen 1–6, 3D V-Cache, ISA), GPU (NVIDIA / AMD / Intel, hybrid GPU, Strix Halo), AMD XDNA 2 NPU, RAM, storage, and chassis/battery (laptop detection).
+1. **Hardware Detection** — Identifies CPU (Intel / AMD Zen 1–6, Hybrid P+E, 3D V-Cache, ISA), GPU (NVIDIA / AMD / Intel, hybrid GPU, Strix Halo), AMD XDNA 2 NPU, RAM, storage (`pci.sys` NVMe `MaxVec`, Intel VMD, DRAM-less HMB), DeviceGuard UEFI Lock / CET / VBS, fail-safe BitLocker, and language-independent Laptop / Modern Standby (S0ix) via `GetPwrCapabilities`.
 2. **Restore Point & FastBoot** — Creates a Windows VSS System Restore Point (when enabled) and disables Fast Startup and hibernation.
-3. **BCD, VBS & Hyper-V** — Configures boot parameters and optionally disables Hyper-V / VBS / HVCI while preserving Secure Boot.
-4. **Kernel & Scheduler** — Tunes scheduler quantum (`0x26`) and timer behavior.
+3. **BCD, VBS & Hyper-V** — Clears legacy risky APIC/timer/quietboot flags so boot UI stays visible, and adaptively disables Hyper-V / VBS / HVCI while preserving Secure Boot, UEFI-Locked firmware, and Win11 24H2+ CET (`KernelShadowStacks`) systems.
+4. **Kernel & Scheduler** — Tunes scheduler quantum (`0x26`) and timer behavior while safely skipping optional CLI utilities (`logman.exe`, `fltmc.exe`, etc.) if absent on custom/lite builds.
 5. **MMCSS Priority** — Adjusts Multimedia Class Scheduler Service priorities for games.
-6. **Memory, CFG & Mitigations** — Tunes memory management, large pages, CFG, and speculative execution mitigations (toggleable in Toolbox).
-7. **NTFS, Minifilters & Dump** — Optimizes NTFS settings, minifilters, SSD TRIM, and crash dump configuration.
-8. **NVMe & StorPort** — Tunes NVMe and StorPort storage queues and power handling.
-9. **Input, HID & USB Power** — Configures HID/input handling and disables USB power saving.
-10. **TCP/IP & NIC Tuning** — Disables NIC power saving and calibrates TCP/IP and RSS parameters.
-11. **HD Audio Latency** — Keeps audio devices out of aggressive D3 power-down states.
-12. **MSI-X & IRQ Affinity** — Configures interrupt affinity and MSI-X behavior for devices.
-13. **WDDM, DWM & DirectX** — Configures HAGS, MPO (kept enabled by default), `FlipQueueSize = 1`, DWM, and DirectX settings.
-14. **GPU Driver & DRS Profile** — Applies vendor-specific AMD / NVIDIA / Intel tweaks and embeds an NVIDIA DRS (`.nip`) performance profile when an NVIDIA GPU is active.
+6. **Memory, CFG & Mitigations** — Tunes memory management, large pages (Desktop `< 26100` non-VBS), CFG, and CPU/OS-adaptive speculative execution mitigations (never collides with active VBS/CET; toggleable in Toolbox).
+7. **NTFS, Minifilters & Dump** — Optimizes NTFS settings, minifilters, SSD TRIM, fail-safe BitLocker `dumpfve`/`BDESVC`, and crash dump configuration.
+8. **NVMe & StorPort** — Calibrates NVMe queues to real PCI `MaxVec` on Desktop DRAM drives, preserves firmware auto-negotiation on Laptops/S0ix/VMD/DRAM-less SSDs, and applies safe 64 MB `HmbAllocationPolicy = 2` on Win11 24H2+ DRAM-less SSDs.
+9. **Input, HID & USB Power** — Configures HID/input handling, keeps `USB IOC on all TDs = 0` by default, and preserves S0ix/DRIPS USB4/Audio power transitions on Laptops.
+10. **TCP/IP & NIC Tuning** — Calibrates TCP/IP and RSS parameters, gating aggressive Ethernet interrupt-moderation overrides strictly to Desktop wired NICs.
+11. **HD Audio Latency** — Keeps Desktop audio controllers out of D3Cold while preserving S0ix APU/HDMI audio power domains on Laptops.
+12. **MSI-X & IRQ Affinity** — Uses `pci.sys`-verified MSI-X (respecting explicit INF `MSISupported=0` and vendor `MessageNumberLimit`), keeps Laptop/iGPU/Hybrid displays, SATA, and Audio on native INF defaults, and applies exclusive 1-to-1 core pinning on Desktops (`>= 6` physical cores).
+13. **WDDM, DWM & DirectX** — Adaptively configures HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2+ DWM MPO debounce (no 0-FPS black screens), and DirectX settings.
+14. **GPU Driver & DRS Profile** — Applies hardware-adaptive AMD / NVIDIA / Intel tweaks (preserving `AMD External Events Utility`, Intel HDCP/`cplspcon`/`igfxCUIService`, and Laptop eDP/ULPS/Vega iGPU stability) plus the embedded NVIDIA DRS (`.nip`) performance profile when an NVIDIA GPU is active.
 15. **Compute, ISA & NPU** — Applies CUDA / HIP / ISA compute settings and AMD XDNA 2 NPU configuration when detected.
 16. **Power Policy** — Installs the `Platinum+ Optimizer V10.0` power plan, sets CPPC / EPP=0, and leaves deep idle C-states enabled by default (`LockMaxIdleClocks = false`).
 17. **Windows Update & Drivers** — Applies the chosen Windows Update policy (`DisableKeepStore` default keeps Store & Xbox working).
@@ -147,58 +147,53 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
   <img src="https://i.ibb.co/k6vhswnk/5-toolbox-overview.png" alt="Platinum+ Toolbox v2.0 System Overview" width="760">
 </p>
 
-Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 49 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
+Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 50 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
 
 <details>
-<summary><strong>Browse all 49 tools across 7 categories</strong></summary>
+<summary><strong>Browse all 50 tools across 7 categories</strong></summary>
 
 - **Platinum Cleaner (3):** Switch between Standard and FiveM Edition (`PlatinumCleaner & StoreGuard`), Run PlatinumCleaner Now, Inspect Cleaner Status & Tasks.
 - **Anti-Cheat & FiveM (5):** Anti-Cheat & Hypervisor Fix (Vanguard / EAC), Fix Game Launchers (Battle.net / Epic / Steam / Riot), FiveM Services & Audio Fix (restores audio/BT services, backs up and resets `settings.xml`, clears FiveM cache, checks/installs `xaudio2_7.dll` via DirectX), FiveM PC-Check Live Verifier, Fix GTA 5 Crash and Black Screen (removes 23 unstable Memory Management registry values).
 - **Windows Services (8):** Windows Update Controls, Microsoft Store Services, Xbox Services & Game Bar, Telemetry & Diagnostics, Windows Search & Indexing, Push Notifications & Action Center, Windows Time & Clock Sync, Cloud Clipboard Sync.
 - **Network & Devices (7):** Bluetooth Controller & Devices, Wi-Fi & Hotspot Services, Print Spooler & Scanner Services, UPnP & Network Discovery, Remote Desktop Services (RDP), Windows Hello / Biometrics / SmartCard, Location & Device Sensors.
 - **System Tweaks (9):** Power Plan & Idle Clocks, Speculative Execution Mitigations, GPU Scheduling (HAGS) & FlipQueue, Hardware MPO (Multi-Plane Overlay), NVIDIA Driver Profile, Fast Startup & Hibernation, Microsoft Edge Controls, Microsoft OneDrive Controls, Visual Effects & Transparency.
-- **Bug Fixes (6):** Fix Explorer Crash, Fix WebView2, System Restore Point Fix, Fix Windows Store & App Installer, Fix VPN & Proxy, Fix Discord Screen Share *(NVIDIA GPU only)*.
+- **Bug Fixes (7):** Fix Explorer Crash, Fix WebView2, System Restore Point Fix, Fix Windows Store & App Installer, Fix VPN & Proxy, Fix Discord Screen Share *(NVIDIA GPU only)*, **Fix BSOD & Black Screen (`0x139` / `0x133` / Display / Start Menu)**.
 - **Apps & Libraries (11):** Winget, WebView2 Runtime, DirectX Web Setup, Visual C++ Redistributable (x64), Brave, Google Chrome, Mozilla Firefox, Microsoft Edge, LibreWolf, Ungoogled Chromium, Add Store & Xbox Services to LTSC *(opens `LTSC-Add-MicrosoftStore` on GitHub)*.
 
 </details>
 
 ---
 
-## What's New (December 14, 2026)
+## What's New (December 23, 2026)
 
 ### Platinum+ Optimizer v10.0
 
-- **Added:** Unified standalone single-file codebase in `PLATINUM.ps1`.
-- **Added:** Redesigned PowerShell TUI with mouse support, built-in Changelog, and Credits.
-- **Improved:** Cleaned and refactored core optimization routines.
-- **Improved:** Classic `conhost.exe` rendering, font handling, and window scaling.
-- **Fixed:** Compatibility bugs across services, scheduled tasks, and policies.
-- **Fixed:** Window clipping, border gaps, and Esc/mouse input issues.
+- **Added:** Hardware & OS-adaptive safety engine (`GetPwrCapabilities` Laptop/S0ix probe, UEFI Lock / `LsaCfgFlags=1` / CET `KernelShadowStacks` guard, `pci.sys` MSI-X & NVMe `MaxVec` calibration, fail-safe BitLocker Home probe).
+- **Added:** Self-healing `PATH` & safe CLI wrappers (`Resolve-PtExe` / `Invoke-PtToolSafe`) so stripped/custom Windows ISOs missing `logman.exe` or `fltmc.exe` never fail.
+- **Improved:** Exclusive 1-to-1 Desktop IRQ pinning (zero core stacking), adaptive HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2/25H2 DWM MPO debounce, and safe Laptop/iGPU paths (AMD Vega, Intel, Optimus) while keeping Desktop tweaks and NVIDIA `.nip` profiles intact.
+- **Fixed:** `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens (AMD Vega iGPU / Laptop S0ix / `quietboot`), and Windows 10/11 Start Menu Critical Error (`StartMenuExperienceHost` / `Grant-RegKey` ACL fallback).
 
 ### Platinum+ Toolbox v2.0
 
-- **Added:** Integrated directly inside `PLATINUM.ps1` (no external scripts needed).
-- **Added:** Live System Overview, modular views, Credits, and Main Menu return.
-- **Improved:** Refactored TUI engine, faster startup, and live state probing.
-- **Improved:** Window auto-fit, centering, and `conhost.exe` visual parity.
-- **Fixed:** Privilege, probe, and module compatibility edge cases.
-- **Fixed:** UI state desyncs, focus flickers, and scroll glitches.
+- **Added:** 1-click **Fix BSOD & Black Screen (`0x139` / `0x133` / Display / Start Menu)** repair module with live detection (now 50 tools across 7 categories).
+- **Improved:** UEFI Lock / CET / VBS safety guards in Hyper-V & Speculative Mitigations, plus native Win11 24H2/25H2 MPO restoration.
+- **Fixed:** Cleared risky BCD `vsmlaunchtype` / `quietboot` overrides, restored critical display & Start Menu services, and added missing-CLI resilience.
 
 ---
 
 ## Security, VirusTotal & Hashes
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/f3c78d61708b68039e548c6aebbe913db1ded53a4255981950bab313f0fa4366" target="_blank">
-    <img src="https://i.ibb.co/mCBLPrvm/6-virustotal-final.png" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  <a href="https://www.virustotal.com/gui/file/074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639?nocache=1" target="_blank">
+    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261223" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
   </a>
 </p>
 
-- **File:** `PLATINUM.ps1` (~1.94 MB, plain-text PowerShell)
-- **VirusTotal:** **2 / 61** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/f3c78d61708b68039e548c6aebbe913db1ded53a4255981950bab313f0fa4366)
-- **MD5:** `4aceed9f9ecaff31d650271b2b2996d5`
-- **SHA-1:** `cb684df12d76f54aa38e03b242c8b042064bb1f1`
-- **SHA-256:** `f3c78d61708b68039e548c6aebbe913db1ded53a4255981950bab313f0fa4366`
+- **File:** `PLATINUM.ps1` (~1.99 MB, plain-text PowerShell)
+- **VirusTotal:** **2 / 61** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639?nocache=1)
+- **MD5:** `14005df826cefb81395f131a76430130`
+- **SHA-1:** `9e7e24b1dcb52f020e1f779f65031b0dc2024c1f`
+- **SHA-256:** `074e3e9556dd8eba80bceb72fcc6ebc8ea32d1d54d69d956fe13f174f4366639`
 
 Verify your downloaded copy in PowerShell:
 
