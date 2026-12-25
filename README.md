@@ -149,6 +149,14 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
 
 Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 51 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
 
+### Customize Windows Services & Tweaks On Demand
+
+<p align="center">
+  <img src="https://platinum.optimizer.workers.dev/image/overview/5.png?v=20261225c" alt="Platinum+ Toolbox v2.0 Windows Services and Tweaks" width="760">
+</p>
+
+Inspect live service and tweak states in real time and change Windows Update, Microsoft Store, Xbox & Game Bar, Telemetry, Search, Notifications, Time Sync, Cloud Clipboard, or System Tweaks individually whenever you need, with automatic ACL unlocking and `PlatinumStoreGuard` sync.
+
 <details>
 <summary><strong>Browse all 51 tools across 7 categories</strong></summary>
 
@@ -164,36 +172,36 @@ Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU,
 
 ---
 
-## What's New (December 23, 2026)
+## What's New (December 25, 2026)
 
 ### Platinum+ Optimizer v10.0
 
-- **Added:** Hardware & OS-adaptive safety engine (`GetPwrCapabilities` Laptop/S0ix probe, UEFI Lock / `LsaCfgFlags=1` / CET `KernelShadowStacks` guard, `pci.sys` MSI-X & NVMe `MaxVec` calibration, fail-safe BitLocker Home probe).
-- **Added:** Self-healing `PATH` & safe CLI wrappers (`Resolve-PtExe` / `Invoke-PtToolSafe`) so stripped/custom Windows ISOs missing `logman.exe` or `fltmc.exe` never fail.
+- **Fixed:** Hang on **Stage 03 (`BCD, VBS & Hyper-V`)** and **Stage 12** in Microsoft Store / MSIX PowerShell 7 (`pwsh.exe`), where in-process `Dism` module cmdlets hit COM `REGDB_E_CLASSNOTREG (0x80040154)` and stalled ~125 seconds per feature call in both Quick Mode and Advanced Mode. All optional-feature, capability, reserved-storage, and provisioned-AppX operations now run through standalone `dism.exe /Online /English /NoRestart` with timeout guards and a single feature-table query.
+- **Added:** Hardware & OS-adaptive safety engine (`GetPwrCapabilities` Laptop/S0ix probe, UEFI Lock / `LsaCfgFlags=1` / CET `KernelShadowStacks` guard, `pci.sys` MSI-X & NVMe `MaxVec` calibration, fail-safe BitLocker Home probe) and self-healing `PATH` / safe CLI wrappers (`Resolve-PtExe` / `Invoke-PtToolSafe`).
 - **Improved:** Exclusive 1-to-1 Desktop IRQ pinning (zero core stacking), adaptive HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2/25H2 DWM MPO debounce, safe Laptop/iGPU & Wi-Fi/S0ix NIC paths (preserving `Ndu`/`NdisCap`/`NetSetupSvc` at Manual + native INF MSI/WDF), while keeping Desktop tweaks and NVIDIA `.nip` profiles intact.
-- **Fixed:** Device Manager **Code 56** on Wi-Fi/NICs (Intel AX201 / `NetSetupSvc` / `Ndu` ACL lock), dead Ethernet after reboot (`WaitAutoNegComplete=0`, `EnableLLI=1`, wildcard offload disables, `dynamicport=1024`), `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens, and Windows 10/11 Start Menu Critical Error.
+- **Fixed:** Device Manager **Code 56** on Wi-Fi/NICs (`NetSetupSvc` / `Ndu` ACL lock), dead Ethernet after reboot, `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens, and Windows 10/11 Start Menu Critical Error.
 
 ### Platinum+ Toolbox v2.0
 
-- **Added:** Dedicated 1-click **Fix Network, Ethernet & Code 56** module under **Bug Fixes** with live Code 56 / Ndu ACL probing and 4 modes (`Fix Code 56`, `Fix Ethernet`, `Complete Fix`, and `Deep Windows Network Reset (netcfg -d)`), alongside **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)** — now **51 tools across 7 categories**.
-- **Improved:** UEFI Lock / CET / VBS safety guards in Hyper-V & Speculative Mitigations, plus native Win11 24H2/25H2 MPO restoration.
-- **Fixed:** Cleared risky BCD `vsmlaunchtype` / `quietboot` overrides, restored critical display, network & Start Menu services, and added missing-CLI resilience.
+- **Fixed:** Migrated Toolbox optional-feature, Windows capability, and provisioned-AppX handlers (`Xbox`, `Printing & Scanner`, `Windows Hello Face`, `Hyper-V / VBS`) to standalone `dism.exe` helpers so PowerShell 7 MSIX runs without COM timeouts, and hoisted provisioned-package lookups out of loops.
+- **Added:** Dedicated 1-click **Fix Network, Ethernet & Code 56** module under **Bug Fixes** with live Code 56 / Ndu ACL probing and 4 modes (`Fix Code 56`, `Fix Ethernet`, `Complete Fix`, and `Deep Windows Network Reset (netcfg -d)`), alongside **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)** — **51 tools across 7 categories**.
+- **Improved:** UEFI Lock / CET / VBS safety guards in Hyper-V & Speculative Mitigations, native Win11 24H2/25H2 MPO restoration, and missing-CLI resilience on stripped/lite builds.
 
 ---
 
 ## Security, VirusTotal & Hashes
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa" target="_blank">
-    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261223b" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  <a href="https://www.virustotal.com/gui/file/e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28" target="_blank">
+    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261225" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
   </a>
 </p>
 
-- **File:** `PLATINUM.ps1` (~2.01 MB, plain-text PowerShell)
-- **VirusTotal:** **2 / 62** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa)
-- **MD5:** `f77d9980f71413f89b9132222a717d58`
-- **SHA-1:** `f0e2c1ddce0d53a2b153dd6c10df0ce0379e12f1`
-- **SHA-256:** `545178ae169e21edfcb5d14c9b81bfec151126aa248fd67da3cd758ae08706fa`
+- **File:** `PLATINUM.ps1` (~2.02 MB, plain-text PowerShell)
+- **VirusTotal:** **2 / 62** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28)
+- **MD5:** `ef310a0a30221b9bdb5c185cebefa228`
+- **SHA-1:** `ce549ddb23dd79fafda8ccff8d98892ada890e89`
+- **SHA-256:** `e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28`
 
 Verify your downloaded copy in PowerShell:
 
@@ -213,7 +221,7 @@ No compiled `.exe`, no hidden `.dll`, no obfuscation, no telemetry. `PLATINUM.ps
 
 ## Compatibility & Notes
 
-- **Operating System:** Windows 10 (1809 / build 17763 through 22H2 — Home, Pro, Enterprise, LTSC) and Windows 11 (21H2 through current builds — Home, Pro, Enterprise). Requires 64-bit Windows PowerShell.
+- **Operating System:** Windows 10 (1809 / build 17763 through 22H2 — Home, Pro, Enterprise, LTSC) and Windows 11 (21H2 through current builds — Home, Pro, Enterprise). Supports 64-bit Windows PowerShell 5.1 and PowerShell 7+ (including Microsoft Store / MSIX builds).
 - **Hardware:** Intel, AMD (Zen 1–6, 3D V-Cache, XDNA 2 NPU, Strix Halo), and NVIDIA. Laptops are detected automatically via chassis/battery — deep idle C-states stay enabled by default and Advanced Mode warns before disabling Wi-Fi.
 - **Anti-Cheat (Vanguard, EAC, BattlEye, FACEIT):** Preserves Secure Boot and protects anti-cheat services without installing unsigned drivers. Note that Quick Optimization disables **Hyper-V, VBS, and HVCI** for lower latency; if you play titles that require HVCI (such as Riot Vanguard or FACEIT), leave Hyper-V enabled in **Advanced Mode (Step 10)** or re-enable it via **Toolbox v2.0 → Anti-Cheat & FiveM → Anti-Cheat & Hypervisor Fix** (reboot required).
 - **Speculative Execution Mitigations:** Quick Optimization disables Spectre v2 / Meltdown / Downfall mitigations (`DisableSpeculativeMitigations = $true`). You can turn them back on at any time in **Toolbox v2.0 → System Tweaks → Speculative Execution Mitigations**.
