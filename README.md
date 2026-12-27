@@ -1,7 +1,7 @@
-# Platinum+ Optimizer v10.0 & Toolbox v2.0
+# Platinum+ Optimizer v10.1 & Toolbox v2.1
 
 <p align="center">
-  <a href="https://github.com/beltraminoalessio/platinum-optimizer"><img src="https://img.shields.io/badge/Latest_Release-v10.0-161616?style=flat-square&labelColor=0c0c0c" alt="Latest Release v10.0"></a>
+  <a href="https://github.com/beltraminoalessio/platinum-optimizer"><img src="https://img.shields.io/badge/Latest_Release-v10.1-161616?style=flat-square&labelColor=0c0c0c" alt="Latest Release v10.1"></a>
   <a href="https://sourceforge.net/projects/platinum-optimizer/"><img src="https://img.shields.io/sourceforge/dt/platinum-optimizer?style=flat-square&logo=sourceforge&logoColor=c4c4c4&label=SourceForge%20Downloads&color=161616&labelColor=0c0c0c" alt="SourceForge Downloads"></a>
   <a href="https://platinum.optimizer.workers.dev"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fplatinum.optimizer.workers.dev%2Fstats%2Fbadge&style=flat-square&color=161616&labelColor=0c0c0c" alt="Direct and iex Downloads"></a>
   <a href="https://github.com/beltraminoalessio/platinum-optimizer/releases"><img src="https://img.shields.io/github/downloads/beltraminoalessio/platinum-optimizer/total?style=flat-square&color=161616&labelColor=0c0c0c&label=Downloads" alt="GitHub Downloads"></a>
@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <img src="https://i.ibb.co/yFmWmM3F/1-main-menu.png" alt="Platinum+ Optimizer v10.0 Main Menu" width="760">
+  <img src="https://i.ibb.co/Xf5NGKBX/1-main-menu.png" alt="Platinum+ Optimizer v10.1 Main Menu" width="760">
 </p>
 
-A single-file, open-source PowerShell script (`PLATINUM.ps1`) for Windows 10 and 11 that lowers input delay, stabilizes frame times, strips background telemetry and bloat, and ships with a live hardware dashboard and repair toolbox in the same TUI.
+A single-file, open-source PowerShell script (`PLATINUM.ps1`) for Windows 7 SP1, 8, 8.1, 10, and 11 that lowers input delay, stabilizes frame times, configures native Timer Resolution (no external `.exe`), strips background telemetry and bloat, and ships with a live hardware dashboard and repair toolbox in the same TUI.
 
 ---
 
@@ -56,33 +56,33 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\PLATINUM.ps1
 ---
 
 > [!WARNING]
-> If you are still on **V9.5** or any older `.cmd` build, stop using it and switch to **`PLATINUM.ps1` (v10.0)**. Legacy `.cmd` releases are no longer updated and lack the refactored routines, unified Toolbox v2.0, and VSS rollback handling.
+> If you are still on **V9.5** or any older `.cmd` build, stop using it and switch to **`PLATINUM.ps1` (v10.1)**. Legacy `.cmd` releases are no longer updated and lack the refactored routines, native Timer Resolution, Windows 7/8/8.1 support, unified Toolbox v2.1, and VSS rollback handling.
 
 ---
 
 ## Interface & Workflow
 
 <p align="center">
-  <img src="https://i.ibb.co/2YHsKpkv/2-select-mode.png" alt="Platinum+ Optimizer v10.0 Mode Selection" width="760">
+  <img src="https://i.ibb.co/8DfWYYm7/2-select-mode.png" alt="Platinum+ Optimizer v10.1 Mode Selection" width="760">
 </p>
 
 Launching `PLATINUM.ps1` opens a single keyboard- and mouse-friendly TUI:
 
-- **`[1]` Platinum+ Optimizer `v10.0`** — Pick **Quick Optimization** (recommended automatic setup) or **Advanced Mode** (13 interactive steps before anything changes).
-- **`[2]` Platinum+ Toolbox `v2.0`** — Live hardware overview plus 51 repair, toggle, cleaner, and installer tools across 7 categories.
+- **`[1]` Platinum+ Optimizer `[NEW] v10.1`** — Pick **Quick Optimization** (recommended automatic setup) or **Advanced Mode** (14 interactive steps before anything changes).
+- **`[2]` Platinum+ Toolbox `[NEW] v2.1`** — Live hardware overview plus 52 repair, toggle, cleaner, Timer Resolution, and installer tools across 7 categories.
 - **`[C]` Changelog** — Built-in release notes for Optimizer and Toolbox.
-- **`[A]` About & Credits** — Official links and author contacts.
+- **`[A]` About & Credits** — Official links (Website, SourceForge, Discord, Telegram) and author contacts.
 
-### Advanced Mode (13 Steps)
+### Advanced Mode (14 Steps)
 
 <p align="center">
-  <img src="https://i.ibb.co/DfD6p1Vf/3-advanced-mode.png" alt="Platinum+ Optimizer v10.0 Advanced Mode Step 4 of 13" width="760">
+  <img src="https://i.ibb.co/MDGgw5J3/3-advanced-mode.png" alt="Platinum+ Optimizer v10.1 Advanced Mode" width="760">
 </p>
 
 Every step explains what the option does, flags side effects (such as breaking Store or Xbox), shows your current selection, and lets you step back with `ESC` before any modification runs.
 
 <details>
-<summary><strong>See all 13 Advanced Mode options</strong></summary>
+<summary><strong>See all 14 Advanced Mode options</strong></summary>
 
 | # | Setting | Available Choices | Quick Mode Default |
 |---:|---|---|---|
@@ -99,13 +99,14 @@ Every step explains what the option does, flags side effects (such as breaking S
 | 11 | **Microsoft OneDrive** | Leave untouched / Disable (keep installed) / Disable & Force-uninstall | Uninstall |
 | 12 | **Windows Notifications** | Leave untouched / Disable all notification services globally | Leave untouched |
 | 13 | **Visual Effects** | Keep default / Disable transparency / Disable transparency & visual effects | Keep default |
+| 14 | **Timer Resolution** | 5040 (0.504 ms) [Recommended] / 5020 / 5060 / 5080 / Custom (0.500–1.000 ms) / Skip | 5040 (0.504 ms) |
 
 </details>
 
 ### Live Execution Dashboard
 
 <p align="center">
-  <img src="https://i.ibb.co/fV4N2rth/4-live-dashboard.png" alt="Platinum+ Optimizer v10.0 Live 23-Stage Optimization Dashboard" width="760">
+  <img src="https://i.ibb.co/PZwzhZqc/4-live-dashboard.png" alt="Platinum+ Optimizer v10.1 Live 23-Stage Optimization Dashboard" width="760">
 </p>
 
 Nothing runs silently. During execution the TUI displays detected hardware (CPU architecture, ISA, cache, RAM speed/channels, GPU driver, display, audio, NIC, Secure Boot/TPM/VBS state), live per-stage timings, a scrollable execution log, pass/skip/warn/fail counters, and ETA. On completion it writes a numbered report to your Desktop (`PLATINUM_REPORT_<N>_<yyyyMMdd_HHmmss>.log`) and reboots after 4 seconds.
@@ -121,50 +122,50 @@ Nothing runs silently. During execution the TUI displays detected hardware (CPU 
 6. **Memory, CFG & Mitigations** — Tunes memory management, large pages (Desktop `< 26100` non-VBS), CFG, and CPU/OS-adaptive speculative execution mitigations (never collides with active VBS/CET; toggleable in Toolbox).
 7. **NTFS, Minifilters & Dump** — Optimizes NTFS settings, minifilters, SSD TRIM, fail-safe BitLocker `dumpfve`/`BDESVC`, and crash dump configuration.
 8. **NVMe & StorPort** — Calibrates NVMe queues to real PCI `MaxVec` on Desktop DRAM drives, preserves firmware auto-negotiation on Laptops/S0ix/VMD/DRAM-less SSDs, and applies safe 64 MB `HmbAllocationPolicy = 2` on Win11 24H2+ DRAM-less SSDs.
-9. **Input, HID & USB Power** — Configures HID/input handling, keeps `USB IOC on all TDs = 0` by default, and preserves S0ix/DRIPS USB4/Audio power transitions on Laptops.
+9. **Input, HID & USB Power** — Configures HID/input queues (`0x64`), preserves user mouse/trackpad speed, sensitivity, and DPI curves (auto-healing legacy broken 1:1 curves), removes keyboard-lag triggers (`LowLevelHooksTimeout`, Idle IFEO on overlays, GameInput auto-stop), keeps `USB IOC on all TDs = 0` by default, and preserves S0ix/DRIPS USB4/Audio power transitions on Laptops.
 10. **TCP/IP & NIC Tuning** — Calibrates TCP/IP and RSS parameters, preserves NDIS filter drivers (`Ndu`/`NdisCap`/`NetSetupSvc`/`lltdio`/`rspndr`/`MsLldp`) at Manual to prevent Code 56, protects Wi-Fi & Laptop/S0ix Modern Standby/WDF states, and gates aggressive Ethernet offload/interrupt-moderation overrides strictly to Desktop wired NICs.
 11. **HD Audio Latency** — Keeps Desktop audio controllers out of D3Cold while preserving S0ix APU/HDMI audio power domains on Laptops.
-12. **MSI-X & IRQ Affinity** — Uses `pci.sys`-verified MSI-X (respecting explicit INF `MSISupported=0` and vendor `MessageNumberLimit`), keeps Laptop/iGPU/Hybrid displays, Wi-Fi/Laptop NICs, SATA, and Audio on native INF defaults, and applies exclusive 1-to-1 core pinning on Desktops (`>= 6` physical cores).
-13. **WDDM, DWM & DirectX** — Adaptively configures HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2+ DWM MPO debounce (no 0-FPS black screens), and DirectX settings.
-14. **GPU Driver & DRS Profile** — Applies hardware-adaptive AMD / NVIDIA / Intel tweaks (preserving `AMD External Events Utility`, Intel HDCP/`cplspcon`/`igfxCUIService`, and Laptop eDP/ULPS/Vega iGPU stability) plus the embedded NVIDIA DRS (`.nip`) performance profile when an NVIDIA GPU is active.
+12. **MSI-X & IRQ Affinity** — Uses `pci.sys`-verified MSI-X (respecting explicit INF `MSISupported=0` and vendor `MessageNumberLimit`), keeps `USBXHCI` on native affinity (`-UseDefault`) to eliminate keyboard latency, keeps Laptop/iGPU/Hybrid displays, Wi-Fi/Laptop NICs, SATA, Audio, and Windows 7/8/8.1 controllers on safe INF defaults, and applies exclusive 1-to-1 core pinning on Desktops (`>= 6` physical cores).
+13. **WDDM, DWM & DirectX** — Adaptively configures HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2+ DWM MPO debounce (no 0-FPS black screens), and DirectX settings (Win10/11 guarded).
+14. **GPU Driver & DRS Profile** — Applies hardware-adaptive AMD / NVIDIA / Intel tweaks (preserving `AMD External Events Utility`, Intel HDCP/`cplspcon`/`igfxCUIService`, and Laptop eDP/ULPS/Vega iGPU stability). Automatically detects **NVIDIA App** — when installed, skips NVAPI DRS profile overrides and preserves NVIDIA App services, tasks, and startup entries so it stays 100% functional; otherwise applies the embedded NVIDIA DRS (`.nip`) performance profile.
 15. **Compute, ISA & NPU** — Applies CUDA / HIP / ISA compute settings and AMD XDNA 2 NPU configuration when detected.
-16. **Power Policy** — Installs the `Platinum+ Optimizer V10.0` power plan, sets CPPC / EPP=0, and leaves deep idle C-states enabled by default (`LockMaxIdleClocks = false`).
+16. **Power Policy** — Installs the `Platinum+ Optimizer V10.1` power plan, sets CPPC / EPP=0, and leaves deep idle C-states enabled by default (`LockMaxIdleClocks = false`).
 17. **Windows Update & Drivers** — Applies the chosen Windows Update policy (`DisableKeepStore` default keeps Store & Xbox working).
 18. **Privacy, AI & Telemetry** — Disables telemetry, diagnostic policies, Win32 Copilot/AI features, and feeds/widgets (handles UCPD policy blocks).
 19. **Services & ETW Logging** — Disables unnecessary background services and ETW loggers (plus printing/scanner if selected).
 20. **Tasks, Apps & Startup** — Cleans non-essential scheduled tasks, startup entries, bloat apps, and third-party telemetry/updaters.
-21. **Expert Mode Handlers** — *(Advanced Mode only — 22 stages in Quick Mode)* Applies your choices from the 13-step wizard.
-22. **Maintenance Agent** — Deploys `PlatinumCleaner` and `StoreGuard` (`%ProgramData%\PlatinumCleaner\`), executed headless via `conhost.exe --headless` on Windows 10 1809+.
+21. **Expert Mode Handlers** — *(Advanced Mode only — 22 stages in Quick Mode)* Applies your choices from the 14-step wizard.
+22. **Maintenance Agent & Timer Resolution** — Deploys `PlatinumCleaner`, `StoreGuard` (Win10/11), and the native zero-EXE `\PlatinumTimerResolution` boot task (`5040` / `0.504 ms` default in Quick Mode or your chosen Advanced Mode value) under `%ProgramData%\PlatinumCleaner\`.
 23. **Report Export** — Writes the full execution log to your Desktop.
 
 </details>
 
 ---
 
-## Platinum+ Toolbox v2.0
+## Platinum+ Toolbox v2.1
 
 <p align="center">
-  <img src="https://i.ibb.co/k6vhswnk/5-toolbox-overview.png" alt="Platinum+ Toolbox v2.0 System Overview" width="760">
+  <img src="https://i.ibb.co/0jdSYFF0/5-toolbox-overview.png" alt="Platinum+ Toolbox v2.1 System Overview" width="760">
 </p>
 
-Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 51 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
+Integrated directly inside `PLATINUM.ps1`. Opens to a live System Overview (CPU, RAM, GPU, Storage, Motherboard, Windows, Network, Power Plan, Secure Boot, VBS/HVCI, and Cleaner status) with 52 tools organized into 7 sections so you can revert, repair, or toggle settings anytime without re-running the optimizer.
 
 ### Customize Windows Services & Tweaks On Demand
 
 <p align="center">
-  <img src="https://platinum.optimizer.workers.dev/image/overview/5.png?v=20261225c" alt="Platinum+ Toolbox v2.0 Windows Services and Tweaks" width="760">
+  <img src="https://i.ibb.co/xKfdbv39/toolbox-windows-services.png" alt="Platinum+ Toolbox v2.1 Windows Services and Tweaks" width="760">
 </p>
 
-Inspect live service and tweak states in real time and change Windows Update, Microsoft Store, Xbox & Game Bar, Telemetry, Search, Notifications, Time Sync, Cloud Clipboard, or System Tweaks individually whenever you need, with automatic ACL unlocking and `PlatinumStoreGuard` sync.
+Inspect live service and tweak states in real time and change Windows Update, Microsoft Store, Xbox & Game Bar, Timer Resolution, Telemetry, Search, Notifications, Time Sync, Cloud Clipboard, or System Tweaks individually whenever you need, with automatic ACL unlocking and `PlatinumStoreGuard` sync.
 
 <details>
-<summary><strong>Browse all 51 tools across 7 categories</strong></summary>
+<summary><strong>Browse all 52 tools across 7 categories</strong></summary>
 
 - **Platinum Cleaner (3):** Switch between Standard and FiveM Edition (`PlatinumCleaner & StoreGuard`), Run PlatinumCleaner Now, Inspect Cleaner Status & Tasks.
 - **Anti-Cheat & FiveM (5):** Anti-Cheat & Hypervisor Fix (Vanguard / EAC), Fix Game Launchers (Battle.net / Epic / Steam / Riot), FiveM Services & Audio Fix (restores audio/BT services, backs up and resets `settings.xml`, clears FiveM cache, checks/installs `xaudio2_7.dll` via DirectX), FiveM PC-Check Live Verifier, Fix GTA 5 Crash and Black Screen (removes 23 unstable Memory Management registry values).
 - **Windows Services (8):** Windows Update Controls, Microsoft Store Services, Xbox Services & Game Bar, Telemetry & Diagnostics, Windows Search & Indexing, Push Notifications & Action Center, Windows Time & Clock Sync, Cloud Clipboard Sync.
 - **Network & Devices (7):** Bluetooth Controller & Devices, Wi-Fi & Hotspot Services, Print Spooler & Scanner Services, UPnP & Network Discovery, Remote Desktop Services (RDP), Windows Hello / Biometrics / SmartCard, Location & Device Sensors.
-- **System Tweaks (9):** Power Plan & Idle Clocks, Speculative Execution Mitigations, GPU Scheduling (HAGS) & FlipQueue, Hardware MPO (Multi-Plane Overlay), NVIDIA Driver Profile, Fast Startup & Hibernation, Microsoft Edge Controls, Microsoft OneDrive Controls, Visual Effects & Transparency.
+- **System Tweaks (10):** Power Plan & Idle Clocks, **Timer Resolution** *(native task: 5040/5020/5060/5080 presets, custom 0.500–1.000 ms, enable/disable/remove)*, Speculative Execution Mitigations, GPU Scheduling (HAGS) & FlipQueue, Hardware MPO (Multi-Plane Overlay), NVIDIA Driver Profile, Fast Startup & Hibernation, Microsoft Edge Controls, Microsoft OneDrive Controls, Visual Effects & Transparency.
 - **Bug Fixes (8):** Fix Explorer Crash, Fix WebView2, System Restore Point Fix, Fix Windows Store & App Installer, Fix VPN & Proxy, **Fix Network, Ethernet & Code 56** *(Code 56 / Ethernet / Complete / Deep `netcfg -d` Reset)*, Fix Discord Screen Share *(NVIDIA GPU only)*, **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)**.
 - **Apps & Libraries (11):** Winget, WebView2 Runtime, DirectX Web Setup, Visual C++ Redistributable (x64), Brave, Google Chrome, Mozilla Firefox, Microsoft Edge, LibreWolf, Ungoogled Chromium, Add Store & Xbox Services to LTSC *(opens `LTSC-Add-MicrosoftStore` on GitHub)*.
 
@@ -172,36 +173,40 @@ Inspect live service and tweak states in real time and change Windows Update, Mi
 
 ---
 
-## What's New (December 25, 2026)
+## What's New (December 27, 2026)
 
-### Platinum+ Optimizer v10.0
+### Platinum+ Optimizer v10.1
 
-- **Fixed:** Hang on **Stage 03 (`BCD, VBS & Hyper-V`)** and **Stage 12** in Microsoft Store / MSIX PowerShell 7 (`pwsh.exe`), where in-process `Dism` module cmdlets hit COM `REGDB_E_CLASSNOTREG (0x80040154)` and stalled ~125 seconds per feature call in both Quick Mode and Advanced Mode. All optional-feature, capability, reserved-storage, and provisioned-AppX operations now run through standalone `dism.exe /Online /English /NoRestart` with timeout guards and a single feature-table query.
-- **Added:** Hardware & OS-adaptive safety engine (`GetPwrCapabilities` Laptop/S0ix probe, UEFI Lock / `LsaCfgFlags=1` / CET `KernelShadowStacks` guard, `pci.sys` MSI-X & NVMe `MaxVec` calibration, fail-safe BitLocker Home probe) and self-healing `PATH` / safe CLI wrappers (`Resolve-PtExe` / `Invoke-PtToolSafe`).
-- **Improved:** Exclusive 1-to-1 Desktop IRQ pinning (zero core stacking), adaptive HAGS (HAGS-capable Desktop dGPUs only), native Win11 24H2/25H2 DWM MPO debounce, safe Laptop/iGPU & Wi-Fi/S0ix NIC paths (preserving `Ndu`/`NdisCap`/`NetSetupSvc` at Manual + native INF MSI/WDF), while keeping Desktop tweaks and NVIDIA `.nip` profiles intact.
-- **Fixed:** Device Manager **Code 56** on Wi-Fi/NICs (`NetSetupSvc` / `Ndu` ACL lock), dead Ethernet after reboot, `KERNEL_SECURITY_CHECK_FAILURE (0x139)`, `0xc0000001` bootloops, `DPC_WATCHDOG_VIOLATION (0x133)` & full black screens, and Windows 10/11 Start Menu Critical Error.
+- **Added:** Native **Timer Resolution** with zero external `.exe` (`NtSetTimerResolution` + `GlobalTimerResolutionRequests=1` via `\PlatinumTimerResolution`): Quick Mode automatically applies **5040 (0.504 ms / 504 µs)**; Advanced Mode (Step 14/14) lets you pick `5040 [Recommended]`, `5020`, `5060`, `5080`, Custom (`0.500–1.000 ms`), or Skip, with direct descriptions and a clear safety warning banner.
+- **Added:** Full **Windows 7 SP1, Windows 8 & Windows 8.1** compatibility — PowerShell 3.0–5.1 shims (`cfgmgr32` PnP, `Schedule.Service` COM tasks, WMI/CIM fallbacks), BSOD-safe kernel/driver guards (leaving Windows 10 & 11 100% unchanged), and `PlatinumLegacyVtBridge` for a faithful 16-color TUI inside classic Win7/8/8.1 `conhost.exe`.
+- **Added:** Direct **Discord Channel** and **Telegram Channel** links in `About & Credits` and a muted-orange **`[NEW]`** badge in the Main Menu.
+- **Improved:** Automatic **NVIDIA App** detection (`Test-PtNvidiaAppInstalled`) — when NVIDIA App is installed, applies all other optimizations while skipping NVAPI DRS profile changes and preserving NVIDIA App services, tasks, UWP package, and startup entries.
+- **Fixed:** **Mouse & trackpad DPI / sensitivity drift** — preserves your Windows speed/threshold/curve settings and auto-heals the legacy broken 1:1 curve back to Windows stock defaults.
+- **Fixed:** **Keyboard input lag** — removed `nvcontainer.exe` and overlay processes from Idle IFEO, moved interactive launchers to BelowNormal, removed `LowLevelHooksTimeout=1000`, switched `USBXHCI` to native MSI-X affinity (`-UseDefault`), and removed `GameInputSvc`/`GameInputRedistService` from StoreGuard idle auto-stop.
+- **Fixed:** **Windows 11 classic `conhost.exe` dashed vertical borders** by prioritizing `Platinum Mono` ahead of `Cascadia Mono` for gap-free GDI box drawing.
 
-### Platinum+ Toolbox v2.0
+### Platinum+ Toolbox v2.1
 
-- **Fixed:** Migrated Toolbox optional-feature, Windows capability, and provisioned-AppX handlers (`Xbox`, `Printing & Scanner`, `Windows Hello Face`, `Hyper-V / VBS`) to standalone `dism.exe` helpers so PowerShell 7 MSIX runs without COM timeouts, and hoisted provisioned-package lookups out of loops.
-- **Added:** Dedicated 1-click **Fix Network, Ethernet & Code 56** module under **Bug Fixes** with live Code 56 / Ndu ACL probing and 4 modes (`Fix Code 56`, `Fix Ethernet`, `Complete Fix`, and `Deep Windows Network Reset (netcfg -d)`), alongside **Fix BSOD & Black Screen (`0x139` / `0x133` / Display)** — **51 tools across 7 categories**.
-- **Improved:** UEFI Lock / CET / VBS safety guards in Hyper-V & Speculative Mitigations, native Win11 24H2/25H2 MPO restoration, and missing-CLI resilience on stripped/lite builds.
+- **Added:** Native **Timer Resolution** module under **System Tweaks** (`sys_timerres`) with live OS timer probing, presets (`5040`, `5020`, `5060`, `5080`), custom input (`0.500–1.000 ms`), enable/disable task, and full removal/default restore — **52 tools across 7 categories**.
+- **Added:** Direct **Discord Channel** and **Telegram Channel** links in `About & Credits`.
+- **Improved:** Full **Windows 7, 8 & 8.1** `conhost.exe` TUI parity via `PlatinumLegacyVtBridge` and direct, plain-English descriptions for Timer Resolution.
+- **Fixed:** Windows 11 classic `conhost.exe` dashed vertical borders via `Platinum Mono` priority, and safe fallbacks for PowerShell 3.0–5.1 / Win7–8.1 APIs.
 
 ---
 
 ## Security, VirusTotal & Hashes
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28" target="_blank">
-    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261225" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  <a href="https://www.virustotal.com/gui/file/00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b" target="_blank">
+    <img src="https://i.ibb.co/Mkv5m6rY/virustotal.png" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
   </a>
 </p>
 
-- **File:** `PLATINUM.ps1` (~2.02 MB, plain-text PowerShell)
-- **VirusTotal:** **2 / 62** heuristic detections — [View Full Scan Report](https://www.virustotal.com/gui/file/e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28)
-- **MD5:** `ef310a0a30221b9bdb5c185cebefa228`
-- **SHA-1:** `ce549ddb23dd79fafda8ccff8d98892ada890e89`
-- **SHA-256:** `e5280b9395f94cd9bcb07b0634b3f67c6931150b108331fa8426b56ad16a3c28`
+- **File:** `PLATINUM.ps1` (~2.12 MB, plain-text PowerShell)
+- **VirusTotal:** **1 / 62** heuristic detection (`BehavesLike.PS.Dropper.vr`) — [View Full Scan Report](https://www.virustotal.com/gui/file/00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b)
+- **MD5:** `6f8272cbcc0f4cf9936f281294bd744e`
+- **SHA-1:** `e1189eed58df544edeffda6048c7a4cdac498ea5`
+- **SHA-256:** `00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b`
 
 Verify your downloaded copy in PowerShell:
 
@@ -209,24 +214,24 @@ Verify your downloaded copy in PowerShell:
 Get-FileHash ".\PLATINUM.ps1" -Algorithm SHA256
 ```
 
-### Why the Heuristic Flags?
+### Why the Heuristic Flag?
 
-No compiled `.exe`, no hidden `.dll`, no obfuscation, no telemetry. `PLATINUM.ps1` is plain text you can open and audit line by line. Some antivirus heuristics flag it because it:
+No compiled `.exe`, no hidden `.dll`, no obfuscation, no telemetry. `PLATINUM.ps1` is plain text you can open and audit line by line. One generic antivirus heuristic (`BehavesLike.PS.Dropper.vr`) flags it because it:
 
 1. Requires Administrator privileges.
-2. Compiles C# helpers in memory (`Add-Type`) to call native Windows APIs (`advapi32.dll`, `kernel32.dll`, `setupapi.dll`) and NVIDIA's `nvapi64.dll`.
-3. Modifies system privileges, registry keys, services, scheduled tasks, and Group Policy entries.
+2. Compiles C# helpers in memory (`Add-Type`) to call native Windows APIs (`advapi32.dll`, `kernel32.dll`, `ntdll.dll`, `setupapi.dll`, `cfgmgr32.dll`) and NVIDIA's `nvapi64.dll`.
+3. Writes local plain-text PowerShell maintenance/timer worker scripts (`PlatinumCleaner.ps1`, `PlatinumTimerRes.ps1`) and modifies registry keys, services, scheduled tasks, and Group Policy entries.
 
 ---
 
 ## Compatibility & Notes
 
-- **Operating System:** Windows 10 (1809 / build 17763 through 22H2 — Home, Pro, Enterprise, LTSC) and Windows 11 (21H2 through current builds — Home, Pro, Enterprise). Supports 64-bit Windows PowerShell 5.1 and PowerShell 7+ (including Microsoft Store / MSIX builds).
-- **Hardware:** Intel, AMD (Zen 1–6, 3D V-Cache, XDNA 2 NPU, Strix Halo), and NVIDIA. Laptops are detected automatically via chassis/battery — deep idle C-states stay enabled by default and Advanced Mode warns before disabling Wi-Fi.
-- **Anti-Cheat (Vanguard, EAC, BattlEye, FACEIT):** Preserves Secure Boot and protects anti-cheat services without installing unsigned drivers. Note that Quick Optimization disables **Hyper-V, VBS, and HVCI** for lower latency; if you play titles that require HVCI (such as Riot Vanguard or FACEIT), leave Hyper-V enabled in **Advanced Mode (Step 10)** or re-enable it via **Toolbox v2.0 → Anti-Cheat & FiveM → Anti-Cheat & Hypervisor Fix** (reboot required).
-- **Speculative Execution Mitigations:** Quick Optimization disables Spectre v2 / Meltdown / Downfall mitigations (`DisableSpeculativeMitigations = $true`). You can turn them back on at any time in **Toolbox v2.0 → System Tweaks → Speculative Execution Mitigations**.
+- **Operating System:** Windows 7 SP1, Windows 8, Windows 8.1, Windows 10 (1809 / build 17763 through 22H2 — Home, Pro, Enterprise, LTSC), and Windows 11 (21H2 through current builds — Home, Pro, Enterprise). Supports Windows PowerShell 3.0–5.1 and PowerShell 7+ (including Microsoft Store / MSIX builds). On Windows 7/8/8.1, unsupported Win10+ kernel/driver tweaks are skipped automatically and the TUI runs via a native 16-color `conhost.exe` VT bridge without altering anything on Windows 10/11.
+- **Hardware:** Intel, AMD (Zen 1–6, 3D V-Cache, XDNA 2 NPU, Strix Halo), and NVIDIA (with automatic **NVIDIA App** detection that preserves NVIDIA App and skips DRS overrides). Laptops are detected automatically via chassis/battery — mouse/trackpad DPI stays untouched, deep idle C-states stay enabled by default, and Advanced Mode warns before disabling Wi-Fi.
+- **Anti-Cheat (Vanguard, EAC, BattlEye, FACEIT):** Preserves Secure Boot and protects anti-cheat services without installing unsigned drivers. Note that Quick Optimization disables **Hyper-V, VBS, and HVCI** for lower latency; if you play titles that require HVCI (such as Riot Vanguard or FACEIT), leave Hyper-V enabled in **Advanced Mode (Step 10)** or re-enable it via **Toolbox v2.1 → Anti-Cheat & FiveM → Anti-Cheat & Hypervisor Fix** (reboot required).
+- **Speculative Execution Mitigations:** Quick Optimization disables Spectre v2 / Meltdown / Downfall mitigations (`DisableSpeculativeMitigations = $true`) on Win10/11. You can turn them back on at any time in **Toolbox v2.1 → System Tweaks → Speculative Execution Mitigations**.
 - **Microsoft Store & Windows Update:** The default `DisableKeepStore` mode stops automatic OS/driver updates while keeping Microsoft Store and Xbox functional.
-- **Rollback:** A Windows VSS System Restore Point is created automatically before changes run, and individual services/settings can be reversed inside Toolbox v2.0.
+- **Rollback:** A Windows VSS System Restore Point is created automatically before changes run, and individual services/settings (including Timer Resolution) can be reversed inside Toolbox v2.1.
 
 > [!NOTE]
 > Designed for stock Windows installs. On heavily stripped custom ISOs or systems that already have multiple third-party optimizers stacked, results and compatibility cannot be guaranteed.
