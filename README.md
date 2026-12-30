@@ -5,6 +5,7 @@
   <a href="https://sourceforge.net/projects/platinum-optimizer/"><img src="https://platinum.optimizer.workers.dev/badge/sourceforge.svg" alt="SourceForge Downloads"></a>
   <a href="https://platinum.optimizer.workers.dev"><img src="https://platinum.optimizer.workers.dev/badge/direct.svg" alt="Direct and iex Downloads"></a>
   <a href="https://platinum.optimizer.workers.dev/platinum.ps1?download=1"><img src="https://platinum.optimizer.workers.dev/badge/download.svg" alt="Direct Download PLATINUM.ps1"></a>
+  <a href="https://github.com/beltraminoalessio/platinum-optimizer/releases"><img src="https://img.shields.io/github/downloads/beltraminoalessio/platinum-optimizer/total?style=flat-square&color=161616&labelColor=0c0c0c&label=Downloads" alt="GitHub Downloads"></a>
   <a href="https://discord.com/invite/rMZPgAJvPF"><img src="https://platinum.optimizer.workers.dev/badge/discord.svg" alt="Discord Channel"></a>
 </p>
 
