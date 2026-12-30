@@ -1,11 +1,11 @@
 # Platinum+ Optimizer v10.1 & Toolbox v2.1
 
 <p align="center">
-  <a href="https://github.com/beltraminoalessio/platinum-optimizer"><img src="https://img.shields.io/badge/Latest_Release-v10.1-161616?style=flat-square&labelColor=0c0c0c" alt="Latest Release v10.1"></a>
-  <a href="https://sourceforge.net/projects/platinum-optimizer/"><img src="https://img.shields.io/sourceforge/dt/platinum-optimizer?style=flat-square&logo=sourceforge&logoColor=c4c4c4&label=SourceForge%20Downloads&color=161616&labelColor=0c0c0c" alt="SourceForge Downloads"></a>
-  <a href="https://platinum.optimizer.workers.dev"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fplatinum.optimizer.workers.dev%2Fstats%2Fbadge&style=flat-square&color=161616&labelColor=0c0c0c" alt="Direct and iex Downloads"></a>
-  <a href="https://platinum.optimizer.workers.dev/install?download=1"><img src="https://img.shields.io/badge/Direct_Download-PLATINUM.ps1-161616?style=flat-square&logo=powershell&logoColor=c4c4c4&labelColor=0c0c0c" alt="Direct Download PLATINUM.ps1"></a>
-  <a href="https://discord.com/invite/rMZPgAJvPF"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FrMZPgAJvPF%3Fwith_counts%3Dtrue&query=%24.approximate_member_count&suffix=%20members&label=Discord%20Channel&logo=discord&logoColor=c4c4c4&color=161616&labelColor=0c0c0c&style=flat-square" alt="Discord Channel"></a>
+  <a href="https://github.com/beltraminoalessio/platinum-optimizer"><img src="https://platinum.optimizer.workers.dev/badge/release.svg" alt="Latest Release v10.1"></a>
+  <a href="https://sourceforge.net/projects/platinum-optimizer/"><img src="https://platinum.optimizer.workers.dev/badge/sourceforge.svg" alt="SourceForge Downloads"></a>
+  <a href="https://platinum.optimizer.workers.dev"><img src="https://platinum.optimizer.workers.dev/badge/direct.svg" alt="Direct and iex Downloads"></a>
+  <a href="https://platinum.optimizer.workers.dev/platinum.ps1?download=1"><img src="https://platinum.optimizer.workers.dev/badge/download.svg" alt="Direct Download PLATINUM.ps1"></a>
+  <a href="https://discord.com/invite/rMZPgAJvPF"><img src="https://platinum.optimizer.workers.dev/badge/discord.svg" alt="Discord Channel"></a>
 </p>
 
 <p align="center">
@@ -44,6 +44,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\PLATINUM.ps1
 ## Official Links
 
 - **Website:** [platinum.optimizer.workers.dev](https://platinum.optimizer.workers.dev)
+- **4K Wallpapers:** [platinum.optimizer.workers.dev/wallpaper.html](https://platinum.optimizer.workers.dev/wallpaper.html)
 - **GitHub:** [beltraminoalessio/platinum-optimizer](https://github.com/beltraminoalessio/platinum-optimizer)
 - **SourceForge Mirror:** [Platinum+ Optimizer](https://sourceforge.net/projects/platinum-optimizer/)
 - **Direct Download:** [PLATINUM.ps1](https://platinum.optimizer.workers.dev/install?download=1)
@@ -194,19 +195,31 @@ Inspect live service and tweak states in real time and change Windows Update, Mi
 
 ---
 
-## Security, VirusTotal & Hashes
+## Official 4K Wallpapers
 
 <p align="center">
-  <a href="https://www.virustotal.com/gui/file/00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b" target="_blank">
-    <img src="https://i.ibb.co/Mkv5m6rY/virustotal.png" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  <a href="https://platinum.optimizer.workers.dev/wallpaper.html">
+    <img src="https://platinum.optimizer.workers.dev/image/overview/site-6-wallpaper.jpg" alt="Platinum+ Optimizer 4K Wallpaper Gallery" width="760">
   </a>
 </p>
 
-- **File:** `PLATINUM.ps1` (~2.12 MB, plain-text PowerShell)
-- **VirusTotal:** **1 / 62** heuristic detection (`BehavesLike.PS.Dropper.vr`) — [View Full Scan Report](https://www.virustotal.com/gui/file/00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b)
-- **MD5:** `6f8272cbcc0f4cf9936f281294bd744e`
-- **SHA-1:** `e1189eed58df544edeffda6048c7a4cdac498ea5`
-- **SHA-256:** `00eec633071b8aa1dce4e27219611e3886d415468c0a192c0c6bb226a09a2f7b`
+Browse and download **26 official 4K (`3840×2160`) Platinum wallpapers** directly from [platinum.optimizer.workers.dev/wallpaper.html](https://platinum.optimizer.workers.dev/wallpaper.html) — full-screen zoomable preview and direct lossless-quality HTTPS download.
+
+---
+
+## Security, VirusTotal & Hashes
+
+<p align="center">
+  <a href="https://www.virustotal.com/gui/file/a30e1b6245ccbb8c0e4757bcf006d11738d3e4c25cc6f93b94b4c49dca7b7171" target="_blank">
+    <img src="https://platinum.optimizer.workers.dev/image/virustotal.png?v=20261229" alt="VirusTotal Scan Report for PLATINUM.ps1" width="760">
+  </a>
+</p>
+
+- **File:** `PLATINUM.ps1` (~2.17 MB, plain-text PowerShell)
+- **VirusTotal:** **1 / 61** heuristic detection (`BehavesLike.PS.Dropper.vr`) — [View Full Scan Report](https://www.virustotal.com/gui/file/a30e1b6245ccbb8c0e4757bcf006d11738d3e4c25cc6f93b94b4c49dca7b7171)
+- **MD5:** `4625b24d73b10359bb6461f6f309236e`
+- **SHA-1:** `654c13009aef233cf2da7d9d100ef8ed08f20e74`
+- **SHA-256:** `a30e1b6245ccbb8c0e4757bcf006d11738d3e4c25cc6f93b94b4c49dca7b7171`
 
 Verify your downloaded copy in PowerShell:
 
